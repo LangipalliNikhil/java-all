@@ -1,0 +1,56 @@
+package preparestatementAssigment1Question1;
+
+import java.sql.SQLException;
+import java.util.*;
+
+public class JDBCpreparedStMain {
+
+	public static void main(String[] args) throws SQLException {
+		
+		Scanner sc= new Scanner(System.in);
+		JDBCpreparedStOp op =new JDBCpreparedStOp();
+//		op.insert();
+		//op.update();
+		//op.delete();
+		//op.readdata();
+		
+		while(true) {
+		
+			System.out.println("\n5enter the option ");
+			System.out.println("1.insert ");
+			System.out.println("2.update ");
+			System.out.println("3.delete ");
+			System.out.println("4.read data ");
+			System.out.println("5.exit ");
+			
+			int choice=sc.nextInt();
+			
+			switch(choice) {
+			case 1:
+				op.insert();
+				break;
+			case 2:
+				op.update();
+				break;
+			case 3:
+				op.delete();
+				break;
+			case 4:
+				op.readdata();
+				break;
+			case 5:
+				System.exit(0);
+				
+			default:
+				System.out.println("enter the correct option");
+				break;
+				
+				
+			}
+			
+		}
+		
+
+	}
+
+}
