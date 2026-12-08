@@ -1,0 +1,103 @@
+package preparestatementAssigment1Question1;
+
+import java.sql.*;
+import java.util.Scanner;
+
+public class JDBCpreparedStOp {
+	final String url="jdbc:mysql://localhost:3306/nikhil1";
+	final String user="root";
+	final String pwd="cdacacts";
+	
+	Scanner sc= new Scanner(System.in);
+	public void insert() throws SQLException {
+		
+		Connection con= DriverManager.getConnection(url,user,pwd);
+		String Sql="insert into employee(id,name,department,salary)values (?,?,?,?)";
+		PreparedStatement pr =con.prepareStatement(Sql);
+		
+		
+		System.out.print("Enter the ID: ");
+		int id=sc.nextInt();
+		sc.nextLine();
+		 System.out.print("Enter the Name: ");
+		String name=sc.nextLine();
+		System.out.print("Enter the Department: ");
+		String dep=sc.nextLine();
+		System.out.print("Enter the Salary: ");
+		int values=sc.nextInt();
+		
+		pr.setInt(1, id);
+		pr.setString(2, name);
+		pr.setString(3, dep);
+		pr.setInt(4, values);
+		
+		int effected=pr.executeUpdate();
+		System.out.print(effected +" rows Inserted");
+		
+	}
+
+	public void update() throws SQLException {
+		
+		Connection con=DriverManager.getConnection(url,user,pwd);
+		String st= "update employee set name=?,department=?,salary=? where id=?";
+		PreparedStatement pr= con.prepareStatement(st);
+		
+		
+		System.out.print("Enter the ID: ");
+		int id=sc.nextInt();
+		sc.nextLine();
+		 System.out.print("Enter the Name: ");
+		String name=sc.nextLine();
+		System.out.print("Enter the Department: ");
+		String dep=sc.nextLine();
+		System.out.print("Enter the Salary: ");
+		int values=sc.nextInt();
+		
+		pr.setString(1, name);
+		pr.setString(2, dep);
+		pr.setInt(3, values);
+		pr.setInt(4, id);
+		 int updated=pr.executeUpdate();
+		 System.out.print(updated +" rows updated"); 
+		
+		
+		
+	}
+
+	public void delete() throws SQLException {
+		Connection con=DriverManager.getConnection(url,user,pwd);
+		String st ="delete from employee where id=?";
+		PreparedStatement pr=con.prepareStatement(st);
+		System.out.print("Enter the ID: ");
+		int id=sc.nextInt();
+		
+		pr.setInt(1, id);
+		
+		int deleted=pr.executeUpdate();
+		System.out.println("deleted rows " +deleted);
+		
+		
+		
+		
+	}
+
+	public void readdata() throws SQLException {
+		Connection con=DriverManager.getConnection(url, user, pwd);
+		String st="select * from employee";
+		PreparedStatement pr=con.prepareStatement(st);
+		ResultSet rs =pr.executeQuery();
+		System.out.println("all details" );
+		
+		while(rs.next()) {
+			int id =rs.getInt(1);
+			String name = rs.getString(2);
+			String dep=rs.getString(3);
+			int sal=rs.getInt(4);
+			
+			System.out.println(id +" "+name+ " "+ dep+ " "+sal);
+		}
+		System.out.println("All data is completed");
+	}
+	
+
+}
